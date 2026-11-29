@@ -1,120 +1,115 @@
-# IPL Cricket Performance Analysis: Exploring Cricket Performance Through Statistical Analysis and Data Visualisation
+# IPL Batting Performance Analysis (DSEH Python)
 
-## Project overview
+This is my coursework project for analysing IPL batting performance using Python. I used ball-by-ball match data from [Cricsheet](https://cricsheet.org/), specifically the [IPL JSON dataset](https://cricsheet.org/downloads/ipl_json.zip).
 
-This undergraduate project analyses Indian Premier League (IPL) batting performance using ball-by-ball data from **Cricsheet**. The workflow moves from JSON extraction to cleaned CSVs, exploratory analysis, inferential statistics, and visualisation—including an interactive player view in the final notebook.
+The project converts the raw JSON match files into CSV datasets and uses them for analysis in five Jupyter notebooks. I also created a small Streamlit dashboard to display some of the results.
 
-## Problem statement
+The analysis focuses only on batting performance, including runs scored, strike rates, and scoring patterns across different phases of an innings. Bowling statistics are not included.
 
-Professional T20 leagues generate large volumes of structured match data. The project investigates how batting outcomes (runs, strike rate, phase scoring, and consistency) vary across players and seasons, and how key batting metrics relate statistically.
+## Project Overview
 
-## Objectives
+The main aim of this project was to understand how IPL batting performance changes across players and seasons. I wanted to explore questions such as which players score the most runs, who hits the most sixes, how strike rates differ, and how scoring patterns change between the powerplay, middle overs, and death overs.
 
-- Collect and parse Cricsheet IPL JSON match files.
-- Build player-season and innings-level batting datasets.
-- Clean and validate data for analysis.
-- Explore top performances, season trends, and phase-wise scoring.
-- Test correlations between runs and strike rate (Pearson and Spearman).
-- Visualise performance patterns and export figures for reporting.
+I also looked at the relationship between runs scored and strike rate using Pearson and Spearman correlation tests to understand whether there is a statistical relationship between the two.
 
-## Dataset source
+## How the Project Works
 
-- **Provider:** [Cricsheet](https://cricsheet.org/)
-- **Download:** [IPL JSON ZIP](https://cricsheet.org/downloads/ipl_json.zip)
-- **Format:** One JSON file per match with ball-by-ball `deliveries`.
+The project is divided into five Jupyter notebooks, with each notebook focusing on a different stage of the analysis.
 
-## Technologies
+**01 – Data Extraction**
 
-Python 3, Pandas, NumPy, SciPy, Matplotlib, Seaborn, Requests, Jupyter, ipywidgets, Streamlit, Plotly.
+The first notebook downloads the Cricsheet IPL JSON dataset if it is not already available in `data/raw/`. It then processes the match files and extracts batting information.
 
-## Project structure
+The extracted data is organised into two datasets:
 
-```
-IPL_Cricket_Performance_Analysis/
-├── data/
-│   ├── raw/                 # ipl_json.zip (after Notebook 01)
-│   └── processed/           # CSV outputs from collection & cleaning
-├── notebooks/
-│   ├── 01_Data_Collection.ipynb
-│   ├── 02_Data_Preprocessing.ipynb
-│   ├── 03_Exploratory_Data_Analysis.ipynb
-│   ├── 04_Statistical_Analysis.ipynb
-│   └── 05_Data_Visualization.ipynb
-├── outputs/
-│   └── figures/             # Saved charts from Notebook 05 (and stats heatmap from 04)
-├── ipl_dashboard.py         # Optional IPL web dashboard (Streamlit)
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+- `IPL_Batting_Statistics.csv` – player and season-level batting statistics.
+- `IPL_Batting_Innings.csv` – innings-level batting information.
 
-## Notebooks
+**02 – Data Cleaning**
 
-| Notebook | Purpose |
-|----------|---------|
-| **01 — Data Collection** | Download (if needed), verify ZIP, season table, `extract_ipl_innings()`, original player-season summary, save `IPL_Batting_Statistics.csv` and `IPL_Batting_Innings.csv`. |
-| **02 — Data Preprocessing** | Load CSVs, inspect structure, handle duplicates/missing values, standardise types, recalculate rates, save cleaned CSVs. |
-| **03 — EDA** | Descriptive stats, top scorers, season summaries, sixes and strike-rate leaders (100+ balls rule). |
-| **04 — Statistical Analysis** | Pearson/Spearman (Runs vs Strike_Rate), correlation matrix, heatmap. |
-| **05 — Visualisation** | Ten chart types from the original analysis + ipywidgets player dashboard (Runs, Average, SR, Sixes by season). |
+The second notebook handles data cleaning and preparation. This includes removing duplicate records, correcting data types, and handling batting averages safely. The cleaned datasets are saved as separate CSV files with `_Cleaned` added to their filenames.
 
-## Methodology (summary)
+**03 – Exploratory Data Analysis (EDA)**
 
-**Collection:** Ball-by-ball JSON is parsed per innings; batting stats are accumulated with Powerplay (overs 0–5), Middle (6–14), and Death (15+) phases. Player-season rows merge aggregated innings with squad appearances (`Matches_Played`, `Teams_Played`).
+In this notebook, I explore the cleaned batting data using different summaries and visualisations. This includes top run scorers, players with the most sixes, season-wise performance, and strike-rate comparisons.
 
-**Preprocessing:** Duplicate removal, name trimming, numeric seasons, date parsing, super-over flags, and safe division for averages and percentages.
+For strike-rate rankings, I only include players who have faced at least **100 balls in a season**, so that players with very few deliveries do not dominate the results.
 
-**Statistics:** SciPy `pearsonr` and `spearmanr` on player-season Runs and Strike_Rate; full metric correlation matrix.
+**04 – Correlation Analysis**
 
-**Visualisation:** Matplotlib/Seaborn charts saved under `outputs/figures/` at 300 dpi.
+This notebook examines the relationship between runs scored and strike rate. I use both Pearson and Spearman correlation methods and create a correlation heatmap to visualise the results.
 
-**Season labels:** The `Season` field is taken from Cricsheet match JSON as in the original course notebook (not re-mapped to calendar IPL years). In this download, **2007** matches were played in calendar **2008**, and **2009** can bundle more than one edition (e.g. 2009–2010). All notebooks and CSVs keep those values so outputs stay consistent with the source workflow.
+The generated figures are saved in `outputs/figures/`.
 
-## Install requirements
+**05 – Visualisation**
 
-From the project root:
+The final notebook contains additional charts created using Matplotlib and Seaborn for the project report. These include player comparisons, season-wise trends, phase-wise scoring, and batting-position analysis.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m ipykernel install --user --name ipl-analysis
-```
+The figures are also exported as PNG files at 300 DPI. I have included an interactive player selector using ipywidgets so that individual player statistics can be explored directly in the notebook.
 
-## Run order
+## Streamlit Dashboard
 
-1. `notebooks/01_Data_Collection.ipynb` — creates processed CSVs (skips download if `data/raw/ipl_json.zip` already exists).
-2. `02_Data_Preprocessing.ipynb` — requires outputs from 01.
-3. `03_Exploratory_Data_Analysis.ipynb` — uses `*_Cleaned.csv` files.
-4. `04_Statistical_Analysis.ipynb`
-5. `05_Data_Visualization.ipynb`
+Along with the notebooks, I created a separate Streamlit dashboard (`ipl_dashboard.py`).
 
-Open Jupyter from the **project root** so `Path.cwd()` resolves correctly, or run with the kernel started in that directory.
+The dashboard reads the cleaned batting statistics CSV and displays the data using interactive Plotly charts. It is a separate part of the project, so the visualisations in the Streamlit app are implemented independently rather than reusing the plotting code from the notebooks.
 
-## Optional Streamlit UI
-
-After notebooks 01–02:
+To start the dashboard, run:
 
 ```bash
 streamlit run ipl_dashboard.py
 ```
 
-Theme and UI: `.streamlit/config.toml` (cream + navy analytics layout in `ipl_dashboard.py`).
+## Note About Seasons
 
-## Expected outputs
+The season labels are taken directly from the Cricsheet JSON files. Some labels may not correspond exactly to the calendar year of the tournament. For example, the label `2007` is often associated with matches played in calendar year 2008, while `2009` may include more than one edition.
 
-**`data/processed/`**
+I have kept the original season labels from the source data to maintain consistency throughout the extraction and analysis notebooks.
 
-- `IPL_Batting_Statistics.csv`, `IPL_Batting_Innings.csv`
-- `IPL_Batting_Statistics_Cleaned.csv`, `IPL_Batting_Innings_Cleaned.csv`
+## Project Structure
 
-**`outputs/figures/`** (examples)
+```text
+data/
+    raw/                  → Original IPL JSON zip file
+    processed/            → Extracted and cleaned CSV files
 
-- `top_10_run_scorers.png`, `season_wise_runs.png`, `top_10_six_hitters.png`, `top_10_strike_rates.png`
-- `average_vs_strike_rate.png`, `season_runs_boxplot.png`, `batting_correlation_heatmap.png`
-- `phase_wise_runs_pie.png`, `batting_position_violin.png`
-- `batting_correlation_heatmap_stats.png` (from Notebook 04)
+notebooks/                → Five Jupyter notebooks (01–05)
 
-## Academic note
+outputs/
+    figures/               → Generated charts and visualisations
 
-The analysis logic follows the original course notebook (`pythondsehcricket.ipynb`), split into modular notebooks for marking and reproducibility.
+ipl_dashboard.py          → Streamlit dashboard
+requirements.txt          → Required Python libraries
+```
+
+## Libraries Used
+
+The project uses Python 3 and the following libraries:
+
+- **pandas and numpy** – data processing and numerical operations.
+- **scipy** – statistical analysis and correlation tests.
+- **matplotlib and seaborn** – data visualisation.
+- **requests and zipfile** – downloading and extracting the dataset.
+- **Jupyter, ipykernel and ipywidgets** – notebook development and interactive features.
+- **Streamlit and Plotly** – dashboard development and interactive charts.
+
+The complete list of dependencies is available in `requirements.txt`.
+
+## Setup and Installation
+
+First, create and activate a virtual environment from the project root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+Register the environment as a Jupyter kernel:
+
+```bash
+python
