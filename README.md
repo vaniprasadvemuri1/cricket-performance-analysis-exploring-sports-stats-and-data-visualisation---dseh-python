@@ -82,6 +82,11 @@ notebooks/
 outputs/
     figures/               → Generated charts and visualisations
 
+src/                      → Reusable Python helpers used by notebooks 02–05
+    data_io.py            → Load and save batting CSV files
+    cleaning.py              → Cleaning logic (notebook 02)
+    stats.py                → Correlation helpers (notebooks 04–05)
+
 assets/                   → Images used by the Streamlit dashboard
 .streamlit/               → Streamlit theme and app configuration
 .vscode/                  → Optional VS Code tasks (e.g. run dashboard)
@@ -126,7 +131,7 @@ Register the environment as a Jupyter kernel:
 python -m ipykernel install --user --name=ipl-venv --display-name="Python (ipl-venv)"
 ```
 
-Open Jupyter (Notebook or Lab) from the project root, then run the notebooks in order **01 → 05**. Notebook 01 writes CSV files into `data/processed/`; notebooks 02–05 read those files.
+Open Jupyter (Notebook or Lab) from the project root, then run the notebooks in order **01 → 05**. Notebook 01 writes CSV files into `data/processed/`; notebooks 02–05 read those files via the helpers in `src/`. If a notebook reports that `src` cannot be imported, restart the kernel and run the first code cell again (it adds the project root to `sys.path` when the working directory is `notebooks/`).
 
 Main processed outputs include:
 

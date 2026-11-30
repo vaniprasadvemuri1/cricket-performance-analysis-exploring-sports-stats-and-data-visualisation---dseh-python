@@ -39,10 +39,13 @@ footer.sa-foot{{margin-top:2rem;padding-top:.75rem;border-top:1px solid #E8DFC8;
 
 @st.cache_data
 def df():
-    if not CSV.is_file():
+    try:
+        from src.data_io import load_cleaned_batting_data
+
+        return load_cleaned_batting_data()[0]
+    except FileNotFoundError:
         st.error("Run notebooks 01–02 first.")
         st.stop()
-    return pd.read_csv(CSV)
 
 
 def style(bg):
