@@ -1,10 +1,21 @@
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Python cache
 __pycache__/
+*.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
-*.pyc
+
+# Environment variables
+.env
+
+# System files
 .DS_Store
 Thumbs.db
 
-# Large raw download (optional — remove this line if you version the ZIP)
-data/raw/*.zip
+# Downloaded raw dataset
+data/raw/ipl_json.zip
